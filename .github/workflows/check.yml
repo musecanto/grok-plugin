@@ -1,0 +1,19 @@
+name: Check plugin
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the shared endpoint and terminal compatibility copy
+        run: |
+          cmp mcp.json .mcp.json
+          jq -e '.name == "musecanto" and .license == "MIT"' plugin.json
+          jq -e '.mcpServers == {"musecanto-articles":{"type":"streamable-http","url":"https://mcp.musecanto.com/mcp/articles"}}' mcp.json
+          for skill in search-musecanto draft-from-musecanto release-notes-to-article; do
+            test -s "skills/$skill/SKILL.md"
+          done
