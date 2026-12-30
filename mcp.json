@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "musecanto-articles": {
+    "musecanto-workspace": {
       "type": "streamable-http",
-      "url": "https://mcp.musecanto.com/mcp/articles"
+      "url": "https://mcp.musecanto.com/mcp"
     }
   }
 }

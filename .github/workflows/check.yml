@@ -9,11 +9,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check the shared endpoint and terminal compatibility copy
+      - name: Check the full MCP endpoint, manifests and logo
         run: |
           cmp mcp.json .mcp.json
           jq -e '.name == "musecanto" and .license == "MIT"' plugin.json
-          jq -e '.mcpServers == {"musecanto-articles":{"type":"streamable-http","url":"https://mcp.musecanto.com/mcp/articles"}}' mcp.json
+          jq -e '.mcpServers == {"musecanto-workspace":{"type":"streamable-http","url":"https://mcp.musecanto.com/mcp"}}' mcp.json
+          jq -e --slurpfile portable plugin.json '
+            (. | {name, version, description, homepage, repository, license, keywords}) ==
+            ($portable[0] | {name, version, description, homepage, repository, license, keywords})
+            and .logo == "assets/icon.png"
+          ' .cursor-plugin/plugin.json
+          test -s assets/icon.png
           for skill in search-musecanto draft-from-musecanto release-notes-to-article; do
             test -s "skills/$skill/SKILL.md"
           done

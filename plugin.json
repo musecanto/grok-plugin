@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "musecanto",
-  "version": "0.1.0",
-  "description": "Find and cite MuseCanto articles, turn release notes into stories, and save new Markdown drafts on request.",
+  "version": "0.2.0",
+  "description": "Use the full MuseCanto MCP toolkit in Grok for articles, libraries, reference materials, ebooks, topic planning and publishing workflows. Includes three writing skills.",
   "author": {
     "name": "MuseCanto",
     "email": "support@musecanto.com",

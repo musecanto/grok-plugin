@@ -3,7 +3,7 @@ name: search-musecanto
 description: Look up, compare, or summarize existing MuseCanto articles with links to the originals. Use for research and reading without creating a draft.
 ---
 
-Use the musecanto-articles connection. If it is unavailable, explain how to reconnect it without switching to a broader workspace integration.
+Use the `musecanto-workspace` connection. If it is unavailable, ask the user to reconnect MuseCanto.
 
 - Resolve the requested workspace with `list_organizations`. Ask which workspace to use if the choice is ambiguous. For a named library, use `list_books` in that workspace.
 - Search with `search_documents` using short, literal terms. Follow `nextOffset` when necessary. If no article matches, report the terms tried. Never silently switch workspaces.

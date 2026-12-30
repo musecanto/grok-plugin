@@ -1,56 +1,40 @@
 # MuseCanto for Grok
 
-[中文说明](README.zh-CN.md) · [MuseCanto](https://musecanto.com) · [Privacy](https://musecanto.com/legal/privacy-policy) · [Terms](https://musecanto.com/legal/terms-and-conditions)
+[中文说明](README.zh-CN.md) · [Grok Plugin Marketplace](https://grok.com/marketplace/plugins/musecanto/musecanto) · [MuseCanto](https://musecanto.com)
 
-**The article service is live.** Install the plugin locally or add the remote connector. This release is not yet listed in the marketplace. [Try a walkthrough with fictional sample content](REVIEW.md).
-
-Find sources in your workspace, turn them into an article or release story, then save a separate Markdown draft on request. The connection cannot edit originals, delete content or publish.
+Version 0.2.0 connects Grok to the same MCP server as native MuseCanto clients. The server discovers tools for articles and libraries, topics, reference materials, ebooks, images, publication records, analytics and X workflows. The plugin also includes three writing skills.
 
 ## Connect MuseCanto
 
-- **Grok Build desktop (Cursor)** — Copy the contents of this repository, including hidden files, into `~/.cursor/plugins/local/musecanto/`. Reload the window and open **Customize → Plugins → Musecanto**. Choose **Sign In** for `musecanto-articles` and review the permissions in your browser. Your organization may restrict local plugins.
-- **Grok Build terminal** — Run `grok plugin install musecanto/grok-plugin`, review the trust prompt, then check `grok inspect`. Look for three skills and one HTTP server named `musecanto-articles`. If your version shows the skills only, add the URL below with `grok mcp add --transport http musecanto-articles https://mcp.musecanto.com/mcp/articles`. Avoid duplicate server entries.
-- **Grok Bot** — In **Connect apps → Add a custom connector**, name it **MuseCanto Articles**, choose **Remote HTTPS** and enter the URL below. Choose **Add plugin**, then **Connect**. This connection is available to all your Bots.
-- **Grok web** — At [Connectors](https://grok.com/connectors), choose **New Connector → Custom**. Enter the same URL.
-
-Manual URL setup provides the five tools without installing the bundled writing skills. Select the article connector specifically if you also have a general MuseCanto connection.
-
-**Article endpoint**
+- **Grok Bot marketplace** — Open the [listing](https://grok.com/marketplace/plugins/musecanto/musecanto), select **Add to Grok Bot**, and check that the MCP server is `musecanto-workspace`. If it shows `musecanto-articles`, that copy uses the original five-tool endpoint. You can connect the full server manually while waiting for the listing to update.
+- **Grok Build desktop (Cursor)** — For a local install, copy this repository's contents, including hidden files, into `~/.cursor/plugins/local/musecanto/`. Reload the window, open **Customize → Plugins → Musecanto**, then choose **Sign In** for `musecanto-workspace`. Your organization may restrict local plugins.
+- **Grok Build terminal** — Run `grok plugin install musecanto/grok-plugin`, review the trust prompt, then run `grok mcp login musecanto-workspace` and `grok mcp list-tools musecanto-workspace`. Use `grok plugin update musecanto` if it is already installed.
+- **Manual connection** — In Grok Bot, open **Connect apps → Add a custom connector → Remote HTTPS**. On Grok web, open [Connectors](https://grok.com/connectors) and choose **New Connector → Custom**. Enter the URL below to load the tools. Plugin installs also include the three skills.
 
 ```text
-https://mcp.musecanto.com/mcp/articles
+https://mcp.musecanto.com/mcp
 ```
 
-Sign in to MuseCanto in your browser. Review permissions before approving. Use a dedicated test account for previews. No API keys or cookies belong in the plugin. Do not substitute the broader general endpoint if this connection is unavailable.
+Approve the scopes you need in the MuseCanto browser flow. If you previously authorized `/mcp/articles`, approve a new connection for `/mcp`. If you already connected `/mcp` separately, use a single full connection to avoid duplicate tools.
 
-For a terminal sign-in, run `grok mcp login musecanto-articles`. Verify with `grok mcp doctor musecanto-articles` and `grok mcp list-tools musecanto-articles`. Signing in to the Grok model and authorizing MuseCanto are separate steps.
+## Try it
 
-## Try the writing skills
-
-| Skill | Try asking |
+| Use case | Example |
 | --- | --- |
-| `search-musecanto` | Find my launch notes in MuseCanto, summarize the evidence and link the original. |
+| Check the connection | Call `get_mcp_info` to see the live tool count, then list my MuseCanto workspaces. |
+| `search-musecanto` | Find my launch notes, summarize the evidence, and link the original. |
 | `draft-from-musecanto` | Write a recap from those notes. Let me review it before saving a new draft. |
-| `release-notes-to-article` | Turn these public release notes into a post for our customers. Keep it in chat for now. |
+| `release-notes-to-article` | Turn these public release notes into an article for customers. Keep it in chat for now. |
+| Explore the full catalog | Find reference materials attached to this draft and show its publication records. |
 
-The server exposes `list_organizations`, `list_books`, `search_documents`, `get_document` and `create_document`. Reading requires `mcp:read`. Saving also needs `mcp:write` and workspace write access. With no destination library, new drafts go to the Content inbox. For a read-only connection, keep the draft in chat.
-
-## What a working connection looks like
-
-Cursor desktop shows the three skills and one connected server with five tools.
-
-![Cursor plugin detail with five enabled tools and three skills](assets/cursor-plugin.png)
-
-Grok Bot lists the five tools under the custom connector. This client may group them all under **Write**. Only `create_document` creates content. Keep your preferred approval settings.
-
-![Grok Bot connector with the five article tools expanded](assets/grok-bot.png)
+Scopes and workspace permissions still govern operations. Writing requires `mcp:write` and access to the destination. X publishing requires human approval of the specific operation in MuseCanto. Check the [review walkthrough](REVIEW.md) for a read and draft-save test.
 
 ## Privacy and troubleshooting
 
-- **No results** — Check the selected workspace, library and literal keyword. Search a short part of a known title.
-- **Save refused** — Check the workspace's write permission and the OAuth grant. If you only approved reading, leave the draft in chat or reconnect and review the requested scopes.
-- **More than five server tools** — Verify that the URL ends in `/mcp/articles`. Existing general connections have a different tool catalog.
+- If discovery shows five tools, confirm your connection points to `/mcp`, reconnect, and refresh the tool list. Some clients group tools under a single permission label.
+- If saving fails, check the grant and workspace permissions. New articles without a destination library go to the Content inbox.
+- The connector sends tool arguments and returns workspace content as needed. Only share material you are allowed to disclose. To disconnect, remove the connector and revoke its grant in [MuseCanto MCP settings](https://musecanto.com/dashboard/settings/mcp). Saved drafts remain in MuseCanto.
 
-The client sends tool arguments such as search terms, workspace/library IDs and draft text to MuseCanto. Results can include excerpts, article text and private links. Only share material you are allowed to disclose. A Grok Bot connection is available to other Bots on your account. To disconnect, remove the connector and revoke the grant in [MuseCanto MCP settings](https://musecanto.com/dashboard/settings/mcp). Revocation does not delete saved drafts or recall content already returned.
+For maintainers, keep `mcp.json` and `.mcp.json` identical and run `grok plugin validate .`. The portable `plugin.json` and Grok Build manifest share plugin metadata. The Grok Build manifest points to `assets/icon.png`. For the Grok marketplace submission's **Logo URL** field, use `https://musecanto.com/favicons/web-app-manifest-512x512.png`.
 
-For maintainers, `plugin.json` and `mcp.json` follow Agent Plugins 1.0.0. The identical `.mcp.json` enables MCP discovery on Grok CLI 1.0.116. Run `grok plugin validate .` and verify both files remain identical. The manifest and skills are MIT licensed. Contact [support@musecanto.com](mailto:support@musecanto.com) without sending tokens or private documents.
+[Privacy](https://musecanto.com/legal/privacy-policy) · [Terms](https://musecanto.com/legal/terms-and-conditions) · [Support](mailto:support@musecanto.com)
